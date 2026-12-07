@@ -135,7 +135,7 @@ export async function load<T>(path: string): Promise<T> {
   return r.json() as Promise<T>;
 }
 
-// A file several parts of the site read (countries.json, links.json, places.json): fetched and parsed once, then
+// A file several parts of the site read (countries.json, places.json): fetched and parsed once, then
 // shared. A failed load is forgotten, so the next caller tries again.
 const once = new Map<string, Promise<unknown>>();
 export function loadOnce<T>(path: string): Promise<T> {
