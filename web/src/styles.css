@@ -110,6 +110,7 @@ a { color: var(--accent); }
 .sources summary { cursor: pointer; }
 /* a country's History: after the analyses, closed until opened (P56) */
 .history { padding: 8px 18px 10px; border-top: 1px solid var(--line); max-height: 45vh; overflow-y: auto; }
+.history[open] { flex-shrink: 0; }  /* opened, it keeps its height; the section above scrolls in what is left */
 .history summary { cursor: pointer; font-weight: 600; }
 .history h3:first-of-type { margin-top: 10px; }
 .history-list { margin: 0 0 6px; padding-left: 16px; font-size: 12.5px; }
@@ -228,6 +229,7 @@ a { color: var(--accent); }
   .panel.wide { top: 120px; width: auto; max-height: none; }
   .panel.wide h2 { font-size: 17px; }
   .panel.wide .panel-head { padding: 10px 12px 6px; }
+  .history { max-height: 34vh; }  /* within the bottom sheet's 58vh, with the head and the sources line */
 }
 
 /* ── how the index is built: the justification page ───────────────────────────────────────────────────────── */
