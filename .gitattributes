@@ -27,3 +27,6 @@ Procfile text
 *.pdf   binary
 *.pmtiles binary
 *.parquet binary
+
+# The History's evidence: the bytes as fetched, each held to its SHA-256 in sources.lock, so never converted.
+data/history/evidence/** -text
