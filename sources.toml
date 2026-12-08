@@ -144,6 +144,19 @@ kind = "ucdp-candidate"
 edition = "26.01.26.09"
 terms = "https://ucdp.uu.se/downloads/; read 2026-10-23; CC BY 4.0 as every UCDP dataset; cite Hegre, Croicu, Eck and Hogbladh (2020), Introducing the UCDP Candidate Events Dataset, Research & Politics, doi:10.1177/2053168020935257; provisional: each event keeps UCDP's code_status, and a later GED release supersedes it; released monthly, each release a new edition"
 
+[coldat]
+title = "COLDAT, the Colonial Dates Dataset, version 3: the colonies table (one row per state, each European power's start and end years, the mean and the latest of its sources)"
+url = "https://dataverse.harvard.edu/api/access/datafile/7416946"
+kind = "tsv"
+edition = "3 (2023-09-21)"
+terms = "https://doi.org/10.7910/DVN/T9SDEW; read 2026-12-07; CC0 1.0 as Harvard Dataverse records it; cite Becker, B. (2019), Introducing COLDAT: The Colonial Dates Dataset, Harvard Dataverse; European empires only (Belgium, Britain, France, Germany, Italy, the Netherlands, Portugal, Spain)"
+
+[wikidata-history]
+title = "Wikidata, for the History block: the member states' inception and predecessors, and the items, labels, dates and places of the articles edition 1's events cite; four SPARQL queries and Wikipedia's API for the article-to-item step"
+kind = "wikidata-sparql"
+edition = "2026-12-07"
+terms = "https://www.wikidata.org/wiki/Wikidata:Licensing; read 2026-12-07; all structured data CC0; Wikipedia's API is used only to find each article's Wikidata item, and no Wikipedia text is kept; scripts send an informative User-Agent (athena.fetch does)"
+
 [wikidata-states]
 title = "Wikidata, the African Union member states: every membership (P463) and a few attributes, two SPARQL queries"
 kind = "wikidata-sparql"

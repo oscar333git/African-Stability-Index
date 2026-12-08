@@ -14,6 +14,7 @@ import FinancePanel from "./panels/FinancePanel";
 import WondersPanel from "./panels/WondersPanel";
 import InfrastructurePanel from "./panels/InfrastructurePanel";
 import StabilityPanel from "./panels/StabilityPanel";
+import History from "./panels/History";
 import StabilityMenu from "./StabilityMenu";
 import { shown, shownValues, type Shown, type StabilityMeasure } from "./stabilityMap";
 import { AGGREGATES, type CustomIndex, fromIndexHash, indexHash, loadIndexSeries, METHODS, rememberedIndices,
@@ -33,7 +34,7 @@ const SECTIONS: { id: Section; label: string }[] = [
 ];
 const DataTab = lazy(() => import("./explore/DataTab"));  // loaded only when the tab opens
 
-interface Docs { meta: MetaDoc; stability: StabilityDoc; sections: SectionsDoc }
+interface Docs { meta: MetaDoc; stability: StabilityDoc }
 
 export default function App() {
   const [docs, setDocs] = useState<Docs | null>(null);
@@ -116,17 +117,24 @@ export default function App() {
   };
 
   useEffect(() => {
-    Promise.all([load<MetaDoc>("data/meta.json"), load<StabilityDoc>("data/stability.json"),
-      load<SectionsDoc>("data/sections.json")])
-      .then(([meta, stability, sections]) => setDocs({ meta, stability, sections }))
+    Promise.all([load<MetaDoc>("data/meta.json"), load<StabilityDoc>("data/stability.json")])
+      .then(([meta, stability]) => setDocs({ meta, stability }))
       .catch((e) => setError(String(e)));
   }, []);
+  // the sections' figures (half a megabyte) are loaded the first time a country is opened, not with the map
+  const [sections, setSections] = useState<SectionsDoc | null>(null);
+  const [sectionsFailed, setSectionsFailed] = useState(false);
+  useEffect(() => {
+    if (!selected || sections) return;
+    setSectionsFailed(false);
+    load<SectionsDoc>("data/sections.json").then(setSections, () => setSectionsFailed(true));
+  }, [selected, sections]);
   // the wonders are loaded the first time their section opens; they are optional
   useEffect(() => {
     if (section === "wonders" && !wonders) load<WondersDoc>("data/wonders.json").then(setWonders).catch(() => {});
   }, [section, wonders]);
 
-  const names = useMemo(() => docs ? Object.entries(docs.sections.names).sort((a, b) => a[1].localeCompare(b[1]))
+  const names = useMemo(() => docs ? Object.entries(docs.meta.names).sort((a, b) => a[1].localeCompare(b[1]))
     : [], [docs]);
   // a reader's own index is scored from its series once they load; until then the map keeps its colours
   useEffect(() => {
@@ -135,7 +143,7 @@ export default function App() {
     let live = true;
     loadIndexSeries(ix).then((series) => {
       if (!live) return;
-      const { values } = scoreIndex(ix, series, Object.keys(docs.sections.names));
+      const { values } = scoreIndex(ix, series, Object.keys(docs.meta.names));
       const method = METHODS.find((m) => m.id === ix.method)?.label, agg = AGGREGATES.find((a) => a.id === ix.aggregate)?.label;
       setCustom(shownValues(ix.name, values, `Your index, built in this browser, not the ASI: ${ix.items.length} indicators, ` +
         `${method}, ${agg?.toLowerCase()}, ${ix.year}. Fifths of the states with a value; lighter is higher.`));
@@ -155,7 +163,7 @@ export default function App() {
         showClasses={showClasses} choropleth={section === "data" ? layer?.colours ?? null : null}
         marked={section === "data" ? explore.items.filter((i) => i.t === "s").map((i) => i.id) : []}
         onSelect={onMapSelect} wonders={wonders?.wonders ?? null} onWonder={setViewing} infra={infra} infraOn={infraOn}
-        cities={cities} names={docs.sections.names} stabilityColours={stab?.colours ?? null}
+        cities={cities} names={docs.meta.names} stabilityColours={stab?.colours ?? null}
         only={section === "stability" ? group?.members ?? null : null} />
 
       <div className="topleft">
@@ -171,7 +179,7 @@ export default function App() {
           ))}
         </nav>
         {section === "stability" ? (
-          <GroupPicker value={group?.id ?? null} names={docs.sections.names} onChange={setGroup} />
+          <GroupPicker value={group?.id ?? null} names={docs.meta.names} onChange={setGroup} />
         ) : (
           <select className="pick" value={selected ?? ""} onChange={(e) => setSelected(e.target.value || null)}
             aria-label="Choose a country">
@@ -280,18 +288,24 @@ export default function App() {
             <div className="panel-head">
               <div>
                 <div className="panel-kicker">{SECTIONS.find((s) => s.id === section)?.label}</div>
-                <h2>{docs.sections.names[selected]}</h2>
+                <h2>{docs.meta.names[selected]}</h2>
               </div>
               <button className="close" onClick={() => setSelected(null)} aria-label="Close">×</button>
             </div>
-            {section === "stability" && <StabilityPanel iso3={selected} stability={docs.stability} sections={docs.sections}
-              onMethod={openMethod} onCompare={compare} />}
-            {section === "economy" && <EconomyPanel iso3={selected} doc={docs.sections} onCompare={compare} />}
-            {section === "finance" && <FinancePanel iso3={selected} doc={docs.sections} onCompare={compare} />}
-            {section === "infrastructure" && <InfrastructurePanel iso3={selected} infra={infra} doc={docs.sections}
-              onCompare={compare} />}
-            {section === "wonders" && <WondersPanel doc={wonders} iso3={selected} names={docs.sections.names}
+            {section !== "wonders" && !sections && (
+              <div className="panel-body"><p className="muted small">
+                {sectionsFailed ? "The section's figures could not be loaded." : "Loading…"}</p></div>
+            )}
+            {sections && section === "stability" && <StabilityPanel iso3={selected} stability={docs.stability}
+              sections={sections} onMethod={openMethod} onCompare={compare} />}
+            {sections && section === "economy" && <EconomyPanel iso3={selected} doc={sections} onCompare={compare} />}
+            {sections && section === "finance" && <FinancePanel iso3={selected} doc={sections} onCompare={compare} />}
+            {sections && section === "infrastructure" && <InfrastructurePanel iso3={selected} infra={infra}
+              doc={sections} onCompare={compare} />}
+            {section === "wonders" && <WondersPanel doc={wonders} iso3={selected} names={docs.meta.names}
               onOpen={setViewing} />}
+            {section !== "wonders" && <History key={selected} iso3={selected}
+              onInfrastructure={section === "infrastructure" ? undefined : () => choose("infrastructure")} />}
             <details className="sources">
               <summary className="muted small">Sources and licences</summary>
               {docs.meta.sources.map((s) => (
@@ -306,7 +320,7 @@ export default function App() {
           <div className="panel-body welcome">
             <h2>Choose a country</h2>
             <p>Click a country on the map, or pick one above. Hovering shows its name.</p>
-            {section === "wonders" ? <WondersPanel doc={wonders} iso3={null} names={docs.sections.names}
+            {section === "wonders" ? <WondersPanel doc={wonders} iso3={null} names={docs.meta.names}
               onOpen={setViewing} /> : (
               <p className="muted small">
                 Stability shows the ASI next to other institutions' scores. Economy leads with the IMF's outlook,

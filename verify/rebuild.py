@@ -31,6 +31,9 @@ REPO = Path(__file__).resolve().parent.parent
 PANEL = Path("data") / "panel"
 STAGES = ("02_panel.py", "03_robustness.py", "08_narratives.py")
 RELATIVE = 1e-12
+# Not copied: what the three stages never read. The site (`web/`, 56 MB and node_modules), the history (`.git`) and
+# any virtual environment made the copy most of this layer's time.
+NOT_COPIED = (".git", ".venv*", "web", "node_modules", "dist", "build", "__pycache__", ".pytest_cache")
 
 
 def _bytes(path: Path) -> bytes:
@@ -74,7 +77,7 @@ def run() -> int:
     failures = 0
     with tempfile.TemporaryDirectory() as scratch:
         copy = Path(scratch) / "asi"
-        shutil.copytree(REPO, copy, ignore=shutil.ignore_patterns(".venv", "__pycache__", ".pytest_cache"))
+        shutil.copytree(REPO, copy, ignore=shutil.ignore_patterns(*NOT_COPIED))
         shutil.rmtree(copy / PANEL)
         for stage in STAGES:
             done = subprocess.run([sys.executable, stage], cwd=copy, capture_output=True, text=True,

@@ -63,6 +63,7 @@ export interface StabilityDoc {
 }
 
 export interface MetaDoc {
+  names: Record<string, string>;  // the 54 member states' names (sections.json's), read before any section's figures
   sources: { name: string; licence: string; link: string }[];
   imagery: { tiles: string; attribution: string; max_zoom: number };
 }
@@ -123,6 +124,21 @@ export interface WondersDoc {
   rule: string;
   sources: { name: string; licence: string; link: string }[];
   wonders: Wonder[];
+}
+
+// history.json (11_history.py): each state's European colonial rule (COLDAT), its independence where Wikidata and
+// COLDAT agree, and the dated events Wikidata confirms; `held` counts the leads not yet checked
+export interface ColonialRule { power: string; start: number; end: number; start_latest: number; end_latest: number }
+export interface HistoryState {
+  colonial: ColonialRule[];
+  independence: { date: string; precision: "year" | "month" | "day"; from: string[] } | null;
+  events: { year: number; label: string; article: string; item: string }[];
+  held: number;
+}
+export interface HistoryDoc {
+  edition: string;
+  sources: { name: string; licence: string; link: string }[];
+  states: Record<string, HistoryState>;
 }
 
 export function asset(path: string): string {

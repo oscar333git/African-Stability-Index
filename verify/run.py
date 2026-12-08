@@ -31,6 +31,8 @@ LAYERS = {
                   "backend/frontend object contract"),
     "narrative": ("verify/narrative.py", True,
                   "every number in the data narratives is the panel's"),
+    "history":   ("verify/history.py",   True,
+                  "every History fact re-derived from the bytes it came from"),
     "advisory":  ("verify/advisory.py",  False,
                   "design diagnostics (report only)"),
 }

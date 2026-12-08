@@ -108,6 +108,13 @@ a { color: var(--accent); }
 .welcome h2 { font-size: 20px; margin: 8px 0; }
 .sources { padding: 8px 18px 10px; border-top: 1px solid var(--line); max-height: 160px; overflow-y: auto; }
 .sources summary { cursor: pointer; }
+/* a country's History: after the analyses, closed until opened (P56) */
+.history { padding: 8px 18px 10px; border-top: 1px solid var(--line); max-height: 45vh; overflow-y: auto; }
+.history summary { cursor: pointer; font-weight: 600; }
+.history h3:first-of-type { margin-top: 10px; }
+.history-list { margin: 0 0 6px; padding-left: 16px; font-size: 12.5px; }
+.history-list li { margin: 2px 0; }
+.history-year { font-variant-numeric: tabular-nums; color: var(--ink-2); }
 
 .muted { color: var(--ink-3); }
 .small { font-size: 11px; }

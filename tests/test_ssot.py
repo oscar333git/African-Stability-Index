@@ -11,6 +11,7 @@ mechanically instead of by good intentions.
 """
 
 import ast
+import functools
 import pathlib
 
 import pytest
@@ -31,9 +32,14 @@ CANONICAL = {
 SKIP_DIRS = {".venv", ".git", "__pycache__", "node_modules", "data"}
 
 
-def _python_files():
+@functools.cache
+def _python_files() -> tuple[pathlib.Path, ...]:
     """The project's own Python files: those git tracks (an environment or a leftover folder is not the project),
-    or, outside a git checkout, every file not under SKIP_DIRS."""
+    or, outside a git checkout, every file not under SKIP_DIRS. Listed once per run, not once per constant."""
+    return tuple(_list_python_files())
+
+
+def _list_python_files():
     import subprocess
     try:
         listed = subprocess.run(["git", "ls-files", "*.py"], cwd=REPO, capture_output=True, text=True, check=True)
@@ -46,12 +52,13 @@ def _python_files():
         yield p
 
 
-def _module_level_assignments(path: pathlib.Path) -> set[str]:
-    """Names bound by a top-level assignment in this file."""
+@functools.cache
+def _module_level_assignments(path: pathlib.Path) -> frozenset[str]:
+    """Names bound by a top-level assignment in this file (each file parsed once per run)."""
     try:
         tree = ast.parse(path.read_text(encoding="utf-8"))
     except SyntaxError:
-        return set()
+        return frozenset()
     names: set[str] = set()
     for node in tree.body:                      # module level only
         if isinstance(node, ast.Assign):
@@ -60,7 +67,7 @@ def _module_level_assignments(path: pathlib.Path) -> set[str]:
                     names.add(target.id)
         elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
             names.add(node.target.id)
-    return names
+    return frozenset(names)
 
 
 @pytest.mark.parametrize("const,owner", sorted(CANONICAL.items()))

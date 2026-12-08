@@ -256,13 +256,17 @@ def main() -> int:
     write(PUBLIC / "data" / "method.json", method())
     sections = json.loads((PUBLIC / "data" / "sections.json").read_text(encoding="utf-8"))
     write(PUBLIC / "data" / "meta.json", {
-        "sources": [{"name": d["attribution"], "licence": d["licence"], "link": d.get("link", "")}
+        # the 54 names here too, so the site can wait for sections.json until a country is opened
+        "names": sections["names"],
+        "sources":[{"name": d["attribution"], "licence": d["licence"], "link": d.get("link", "")}
                     for d in sections["datasets"]]
         + [{"name": "UCDP Country-Year Dataset on Organized Violence 26.1: Davies, Pettersson & Öberg (2026), "
                     "Journal of Peace Research; Sundberg & Melander (2013), Journal of Peace Research 50(4)",
             "licence": "CC BY 4.0", "link": "https://ucdp.uu.se/downloads/"},
-           {"name": "Wikidata (memberships, official languages, wonders)", "licence": "CC0",
+           {"name": "Wikidata (memberships, official languages, wonders, history)", "licence": "CC0",
             "link": "https://www.wikidata.org"},
+           {"name": "Becker (2019), COLDAT: The Colonial Dates Dataset, version 3, Harvard Dataverse",
+            "licence": "CC0", "link": "https://doi.org/10.7910/DVN/T9SDEW"},
            {"name": "Hammarström, Forkel, Haspelmath & Bank (2026), Glottolog 5.3, Max Planck Institute for "
                     "Evolutionary Anthropology", "licence": "CC BY 4.0", "link": "https://glottolog.org"},
            {"name": "Natural Earth (borders, places, subregions)", "licence": "public domain",

@@ -4,7 +4,7 @@ project: "African Stability Index"
 section: "06 Outputs and Site"
 status: live
 created: "2026-10-19"
-updated: "2026-10-19"
+updated: "2026-12-07"
 ---
 
 # ASI 06 Outputs and Site
@@ -20,6 +20,7 @@ The index of this section: each note in its folder, by name. Each keeps its own 
 - [ASI Data Section](<ASI Data Section.md>)
 - [ASI Economy Section](<ASI Economy Section.md>)
 - [ASI Finance Section](<ASI Finance Section.md>)
+- [ASI History Section](<ASI History Section.md>)
 - [ASI Infrastructure Section](<ASI Infrastructure Section.md>)
 - [ASI Map and Imagery](<ASI Map and Imagery.md>)
 - [ASI Stability Section](<ASI Stability Section.md>)

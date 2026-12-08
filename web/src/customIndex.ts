@@ -2,6 +2,8 @@
 // stated method, combined, named, and kept in the reader's browser. It is derived (P4), "your index, not the ASI", and
 // never published by the project. Every rule below is shown to the reader in the builder.
 
+import { loadSeries } from "./explore/model";
+
 export type Method = "minmax" | "zscore" | "percentile";
 export type Aggregate = "mean" | "geometric";
 
@@ -100,7 +102,6 @@ export function scoreIndex(ix: CustomIndex, series: Record<string, Series>, stat
 
 /** The series of an index's indicators, from the Data tab's files; one that fails to load is left out. */
 export async function loadIndexSeries(ix: CustomIndex): Promise<Record<string, Series>> {
-  const { loadSeries } = await import("./explore/model");
   const got = await Promise.all(ix.items.map((it) => loadSeries(it.measure).then((s) => [it.measure, s] as const,
     () => null)));
   return Object.fromEntries(got.filter((g): g is readonly [string, Series] => g !== null));

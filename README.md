@@ -71,14 +71,14 @@ Run stages in order from the project root. Each stage reads the previous stage's
 | 8 | `08_narratives.py` | Each country's data narrative at the reference year: stated templates filled with the panel's numbers (score, interval, tier and band, the pillars furthest from the median state, the change over ten years, what was left out), every number re-derived by `verify/narrative.py` | `data/panel/narratives.json` |
 | 9 | `09_explore.py <datasets>` | The Data tab's files (P105): every series covering at least 20 member states since 2000, one small file each, with its catalogue; the groups (the owner's eight RECs in `registry/groups.yaml`, and organisations from Wikidata, cross-checked); each state's categories and land neighbours; each state's languages (Glottolog). `09_explore.py wdi-2026-10-08 wgi-2026-09-25 hdr-2025 cpi-2025 weo-2026-10 ucdp-cy-26.1 wikidata-states-2026-10-20 glottolog-5.3 ppi-2026-10 faostat-pp-2026-10-09`; needs the `[geo]` extra | `web/public/data/explore/*` |
 | 10 | `10_infrastructure.py` | The Infrastructure section's map layers (P65), as `registry/layers.yaml` lists them with their licences: PortWatch's chokepoints and ports with each complete year's activity (IMF, derived sums of its daily estimates), mineral-exporting ports joined to them through NGA's World Port Index, mineral facilities and deposits (USGS), railways, roads and the power grid (World Bank, OpenStreetMap) as GeoJSON and vector tiles, and each state's totals; needs the `[geo]` extra | `web/public/geo/infra/*` |
-| 11 | `11_instability.py` | The "Spreading instability" tab's files (the owner's rulings of 2026-10-23): the links between states in `registry/links.yaml` (the owner's compilation, each card cited and dated) as great-circle lines between the states' label points, with their cards | `web/public/geo/links.json` |
-| — | `web/`: `npm ci`, then `npm run dev` | The site (P55): a satellite globe with five sections (Stability, Economy, Finance, Infrastructure, Wonders) and a country panel on the right. Imagery: EOX by default; Esri World Imagery when `web/.env.local` sets `VITE_ESRI_KEY` | — |
+| 11 | `11_history.py` | Each state's History (the owner, 2026-12-07: checked facts now, prose later): European colonial rule from COLDAT v3 (CC0), independence where Wikidata's date falls in a year COLDAT records that rule ending, and the dated events from edition 1's research that Wikidata confirms in that state and year (`registry/history.yaml` holds the leads). What was fetched is kept in `data/history/evidence/`, each file held to `sources.lock`; what was held back, with its reason, in `data/history/held.json` | `web/public/data/history.json` |
+| — | `web/`: `npm ci`, then `npm run dev` | The site (P55): a satellite globe with five sections (Stability, Economy, Finance, Infrastructure, Wonders), the Data tab, and a country panel on the right ending in the country's History. Imagery: EOX by default; Esri World Imagery when `web/.env.local` sets `VITE_ESRI_KEY` | — |
 
 Add `--freeze-goalposts` to stage 2 only when deliberately re-anchoring every historical score.
 
 ### Verification (run after any pipeline change)
 
-One entry point runs four layers:
+One entry point runs six layers:
 
 ```bash
 python -m verify.run
@@ -89,6 +89,8 @@ python -m verify.run
 | `verify/rebuild.py` | **yes** | Reruns stages 2 and 3 from `data/inputs.csv` in a scratch copy; every committed output must come back identical. A stale or hand-edited output fails, and it is the proof that the ASI reproduces its published scores from the ingested datasets. |
 | `verify/panel.py` | **yes** | Independent re-derivation of the panel from its inputs (`data/inputs.csv`), using different tools than the pipeline (carry-forward via a `merge_asof` join; rolling means and volatility via `.rolling()`; per-capita rates from the carried-forward count and population; reliability rules re-implemented from the specification). Every scoring indicator is covered. From edition 2 there is no regional fill, so every cell with a value is re-derived (78,234 by the as-of join alone at step 6); in edition 1, 11.4% of cells were regional means no check could predict. |
 | `verify/contract.py` | **yes** | Every observation row and the bundle carry their own identity (name, series code, year, value), and agree with the registry. |
+| `verify/narrative.py` | **yes** | Every number in each country's data narrative is re-derived from the panel. |
+| `verify/history.py` | **yes** | Every History fact is re-derived, with the standard library and YAML alone, from the evidence files `11_history.py` kept; each file's SHA-256 must be the one in `sources.lock`, and no field may appear that no source gave. |
 | `verify/advisory.py` | no | Design diagnostics: correlations, effective weights, coverage, staleness, benchmark plausibility. Reports; never blocks. |
 
 `verify/` is deliberately **not** part of the `asi` package: verification that imports the code it checks inherits
@@ -104,6 +106,7 @@ names, country list, tunable parameters) and no logic.
 asi/                             importable package (the project's own code)
   pipeline/                      panel, goalposts, normalize, score
   results.py                     the only door to the stored panel
+  history.py                     the History's three rules: colonial rule, independence, confirmed events
   core/constants.py              ALL tunable parameters + the region profile (GSI seam)
   core/schema.py                 canonical objects: Observation, PillarScore,
                                  CompositeScore, Provenance, Reliability
@@ -112,13 +115,13 @@ asi/                             importable package (the project's own code)
   core/models.py                 the runtime Indicator object
 verify/                          independent verification (NOT imported by asi/)
   run.py                         single entry point: python -m verify.run
-  rebuild.py panel.py contract.py advisory.py stats.py
+  rebuild.py panel.py contract.py narrative.py history.py advisory.py stats.py
 tests/                           pytest
   infrastructure/                the Infrastructure section's data stage, as components: the publication list,
                                  placing features in states, point and line layers, the country summary, the tiles
   adapters/asi_pull.py           the ASI's own adapter: its frozen pull (the others are athena-kit's)
   sources.py                     the project's sources and lock, through athena-kit's athena.ingest
-00_ingest … 10_infrastructure    pipeline stages; backtests.py holds the backtests' rules
+00_ingest … 11_history           pipeline stages; backtests.py holds the backtests' rules
 sources.toml                     every source read, with its terms as read and dated
 sources.lock                     the SHA-256 of every address fetched
 components.yaml                  the component manifest: every function and class, its section, inputs,
@@ -128,11 +131,14 @@ indicators_list/pillar_*.yaml    the indicator registry, edited by hand: polarit
                                  aggregation, log flag, and a written justification per indicator
 registry/goalposts.yaml          the frozen goalposts
 registry/overlap.yaml            the frozen overlap screen: which indicators share a slot of their pillar (P101)
+registry/history.yaml            the History's inputs: each state's name in COLDAT, and edition 1's event leads
+                                 (year and Wikipedia article; a lead is published only once Wikidata confirms it)
 sections.toml                    the binding of the shared section templates (P54)
 data/                            pipeline outputs (committed for portability)
 data/panel/                      the panel, scores, frozen weights, the bundle
 data/inputs.csv                  the edition's inputs, written by 01_inputs.py from the ingested datasets
 data/baseline/                   the frozen pull of 8 August 2026, the source of asi-pull-2026-08-08
+data/history/                    the History's evidence (the bytes fetched, each in sources.lock) and what was held back
 web/                             the React and MapLibre site
 methodology/references.md        source → design-decision mapping (keep in sync!)
 methodology/STATISTICS.md        the statistics and their sources (P46)

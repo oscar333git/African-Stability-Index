@@ -4,7 +4,7 @@ project: "African Stability Index"
 section: "06 Outputs and Site"
 status: "built"
 created: "2026-10-18"
-updated: 2026-10-18
+updated: "2026-12-07"
 ---
 
 # ASI Country Panel
@@ -20,8 +20,9 @@ P56: the outlook sits on the right, and analyses come ahead of history.
 
 1. Section label, country name, close button.
 2. The section's content.
-3. A collapsible list of sources and licences.
-4. A bottom sheet on phones.
+3. The country's History, collapsed until opened (2026-12-07; [ASI History Section](<ASI History Section.md>)).
+4. A collapsible list of sources and licences.
+5. A bottom sheet on phones.
 
 ## Inputs and outputs
 

@@ -1,0 +1,501 @@
+{
+ "events": {
+  "AGO": [
+   {
+    "article": "History of Angola",
+    "reason": "the item has no date",
+    "year": 1975
+   },
+   {
+    "article": "History of Angola",
+    "reason": "the item has no date",
+    "year": 2002
+   },
+   {
+    "article": "History of Angola",
+    "reason": "the item has no date",
+    "year": 2017
+   }
+  ],
+  "BDI": [
+   {
+    "article": "Melchior Ndadaye",
+    "reason": "the item has no date",
+    "year": 1993
+   },
+   {
+    "article": "Arusha Accords (Burundi)",
+    "reason": "the item has no date",
+    "year": 2000
+   }
+  ],
+  "BEN": [
+   {
+    "article": "Mathieu Kérékou",
+    "reason": "the item has no date",
+    "year": 1990
+   },
+   {
+    "article": "1996 Beninese presidential election",
+    "reason": "the item's date is not this year",
+    "year": 1991
+   }
+  ],
+  "BFA": [
+   {
+    "article": "History of Burkina Faso",
+    "reason": "the item has no date",
+    "year": 1987
+   },
+   {
+    "article": "History of Burkina Faso",
+    "reason": "the item has no date",
+    "year": 2014
+   }
+  ],
+  "BWA": [
+   {
+    "article": "History of Botswana",
+    "reason": "the item has no date",
+    "year": 1966
+   },
+   {
+    "article": "Debswana",
+    "reason": "the item's date is not this year",
+    "year": 1969
+   },
+   {
+    "article": "Central Kalahari Game Reserve",
+    "reason": "the item's date is not this year",
+    "year": 2006
+   }
+  ],
+  "CAF": [
+   {
+    "article": "Operation Barracuda",
+    "reason": "the item is not in this state",
+    "year": 1979
+   }
+  ],
+  "CIV": [
+   {
+    "article": "Ivorian Civil War",
+    "reason": "the item has no date",
+    "year": 2002
+   }
+  ],
+  "CMR": [
+   {
+    "article": "Anglophone Crisis",
+    "reason": "the item's date is not this year",
+    "year": 2016
+   }
+  ],
+  "COG": [
+   {
+    "article": "Denis Sassou Nguesso",
+    "reason": "the item has no date",
+    "year": 1960
+   }
+  ],
+  "COM": [
+   {
+    "article": "Bob Denard",
+    "reason": "the item has no date",
+    "year": 1975
+   },
+   {
+    "article": "2008 invasion of Anjouan",
+    "reason": "the item has no date",
+    "year": 2008
+   },
+   {
+    "article": "Azali Assoumani",
+    "reason": "the item has no date",
+    "year": 2018
+   }
+  ],
+  "CPV": [
+   {
+    "article": "1980 Guinea-Bissau coup d'état",
+    "reason": "the item's date is not this year",
+    "year": 1981
+   }
+  ],
+  "DJI": [
+   {
+    "article": "Hassan Gouled Aptidon",
+    "reason": "the item has no date",
+    "year": 1977
+   },
+   {
+    "article": "Djiboutian Civil War",
+    "reason": "the item is not in this state",
+    "year": 1991
+   }
+  ],
+  "EGY": [
+   {
+    "article": "History of Egypt",
+    "reason": "the item has no date",
+    "year": 1956
+   },
+   {
+    "article": "History of Egypt",
+    "reason": "the item has no date",
+    "year": 1967
+   },
+   {
+    "article": "History of Egypt",
+    "reason": "the item has no date",
+    "year": 2011
+   },
+   {
+    "article": "History of Egypt",
+    "reason": "the item has no date",
+    "year": 2013
+   }
+  ],
+  "ETH": [
+   {
+    "article": "Derg",
+    "reason": "the item's date is not this year",
+    "year": 1991
+   },
+   {
+    "article": "Tigray genocide",
+    "reason": "the item has no date",
+    "year": 2020
+   }
+  ],
+  "GNB": [
+   {
+    "article": "Amílcar Cabral",
+    "reason": "the item has no date",
+    "year": 1973
+   }
+  ],
+  "GNQ": [
+   {
+    "article": "Francisco Macías Nguema",
+    "reason": "the item has no date",
+    "year": 1968
+   }
+  ],
+  "KEN": [
+   {
+    "article": "History of Kenya",
+    "reason": "the item has no date",
+    "year": 1963
+   },
+   {
+    "article": "2007–2008 Kenyan crisis",
+    "reason": "the item's date is not this year",
+    "year": 2010
+   }
+  ],
+  "LBR": [
+   {
+    "article": "Liberian Declaration of Independence",
+    "reason": "the item has no date",
+    "year": 1847
+   },
+   {
+    "article": "Accra Comprehensive Peace Agreement",
+    "reason": "the item is not in this state",
+    "year": 2003
+   }
+  ],
+  "LBY": [
+   {
+    "article": "Omar Mukhtar",
+    "reason": "the item has no date",
+    "year": 1931
+   },
+   {
+    "article": "Muammar Gaddafi",
+    "reason": "the item has no date",
+    "year": 1951
+   }
+  ],
+  "MAR": [
+   {
+    "article": "French protectorate in Morocco",
+    "reason": "the item is the state itself, not an event",
+    "year": 1956
+   }
+  ],
+  "MLI": [
+   {
+    "article": "History of Mali",
+    "reason": "the item has no date",
+    "year": 1960
+   },
+   {
+    "article": "History of Mali",
+    "reason": "the item has no date",
+    "year": 1991
+   },
+   {
+    "article": "History of Mali",
+    "reason": "the item has no date",
+    "year": 2012
+   }
+  ],
+  "MRT": [
+   {
+    "article": "Mohamed Ould Ghazouani",
+    "reason": "the item has no date",
+    "year": 2019
+   }
+  ],
+  "MWI": [
+   {
+    "article": "Bakili Muluzi",
+    "reason": "the item has no date",
+    "year": 1994
+   }
+  ],
+  "NAM": [
+   {
+    "article": "Herero and Nama genocide",
+    "reason": "the item is not in this state",
+    "year": 1904
+   },
+   {
+    "article": "Herero and Nama genocide reparations",
+    "reason": "the item has no date",
+    "year": 2021
+   }
+  ],
+  "NER": [
+   {
+    "article": "History of Niger",
+    "reason": "the item has no date",
+    "year": 1974
+   },
+   {
+    "article": "History of Niger",
+    "reason": "the item has no date",
+    "year": 2021
+   }
+  ],
+  "NGA": [
+   {
+    "article": "History of Nigeria",
+    "reason": "the item has no date",
+    "year": 1960
+   },
+   {
+    "article": "History of Nigeria",
+    "reason": "the item has no date",
+    "year": 1999
+   }
+  ],
+  "RWA": [
+   {
+    "article": "History of Rwanda",
+    "reason": "the item has no date",
+    "year": 1994
+   },
+   {
+    "article": "History of Rwanda",
+    "reason": "the item has no date",
+    "year": 2000
+   },
+   {
+    "article": "2025 Goma offensive",
+    "reason": "the item is not in this state",
+    "year": 2025
+   }
+  ],
+  "SDN": [
+   {
+    "article": "History of Sudan",
+    "reason": "the item has no date",
+    "year": 1956
+   },
+   {
+    "article": "History of Sudan",
+    "reason": "the item has no date",
+    "year": 2003
+   }
+  ],
+  "SEN": [
+   {
+    "article": "Senegal",
+    "reason": "the item is the state itself, not an event",
+    "year": 1960
+   },
+   {
+    "article": "Léopold Sédar Senghor",
+    "reason": "the item has no date",
+    "year": 1980
+   }
+  ],
+  "SLE": [
+   {
+    "article": "Sierra Leone Colony and Protectorate",
+    "reason": "the item is the state itself, not an event",
+    "year": 1961
+   },
+   {
+    "article": "British military intervention in the Sierra Leone Civil War",
+    "reason": "the item has no date",
+    "year": 2000
+   },
+   {
+    "article": "2023 Sierra Leone coup attempt",
+    "reason": "the item has no date",
+    "year": 2023
+   }
+  ],
+  "SOM": [
+   {
+    "article": "Somali Civil War (2009–present)",
+    "reason": "the item's date is not this year",
+    "year": 2006
+   },
+   {
+    "article": "African Union Support and Stabilization Mission in Somalia",
+    "reason": "the item has no date",
+    "year": 2011
+   },
+   {
+    "article": "History of the transitional federal government of Somalia",
+    "reason": "the item has no date",
+    "year": 2012
+   },
+   {
+    "article": "2024 Somaliland presidential election",
+    "reason": "the item is not in this state",
+    "year": 2024
+   }
+  ],
+  "SWZ": [
+   {
+    "article": "Sobhuza II",
+    "reason": "the item has no date",
+    "year": 1968
+   },
+   {
+    "article": "Constitution of Eswatini",
+    "reason": "the item has no date",
+    "year": 1973
+   }
+  ],
+  "SYC": [
+   {
+    "article": "James Mancham",
+    "reason": "the item has no date",
+    "year": 1976
+   },
+   {
+    "article": "France-Albert René",
+    "reason": "the item has no date",
+    "year": 1993
+   }
+  ],
+  "TCD": [
+   {
+    "article": "History of Chad",
+    "reason": "the item has no date",
+    "year": 1960
+   },
+   {
+    "article": "History of Chad",
+    "reason": "the item has no date",
+    "year": 1990
+   }
+  ],
+  "TGO": [
+   {
+    "article": "1956 British Togoland status plebiscite",
+    "reason": "the item is not in this state",
+    "year": 1956
+   }
+  ],
+  "TUN": [
+   {
+    "article": "Mohamed Bouazizi",
+    "reason": "the item has no date",
+    "year": 2010
+   },
+   {
+    "article": "2021 Tunisian self-coup",
+    "reason": "the item's date is not this year",
+    "year": 2015
+   }
+  ],
+  "TZA": [
+   {
+    "article": "Julius Nyerere",
+    "reason": "the item has no date",
+    "year": 1961
+   },
+   {
+    "article": "Articles of Union",
+    "reason": "the item has no date",
+    "year": 1964
+   }
+  ],
+  "UGA": [
+   {
+    "article": "Mengo Crisis",
+    "reason": "the item has no date",
+    "year": 1966
+   }
+  ],
+  "ZAF": [
+   {
+    "article": "History of South Africa",
+    "reason": "the item has no date",
+    "year": 1910
+   },
+   {
+    "article": "History of South Africa",
+    "reason": "the item has no date",
+    "year": 1948
+   },
+   {
+    "article": "History of South Africa",
+    "reason": "the item has no date",
+    "year": 1994
+   }
+  ],
+  "ZMB": [
+   {
+    "article": "Frederick Chiluba",
+    "reason": "the item has no date",
+    "year": 1991
+   },
+   {
+    "article": "2025 Sino-Metals Leach Zambia dam disaster",
+    "reason": "the item is not in this state",
+    "year": 2025
+   }
+  ],
+  "ZWE": [
+   {
+    "article": "Lancaster House Agreement",
+    "reason": "the item's date is not this year",
+    "year": 1980
+   }
+  ]
+ },
+ "independence": {
+  "AGO": "Wikidata's inception (1992) is not the year any European rule COLDAT records ended",
+  "EGY": "Wikidata's inception (1922) is not the year any European rule COLDAT records ended",
+  "ERI": "Wikidata's inception (1993) is not the year any European rule COLDAT records ended",
+  "ETH": "COLDAT records no European rule",
+  "LBR": "COLDAT records no European rule",
+  "LBY": "Wikidata's inception (1951) is not the year any European rule COLDAT records ended",
+  "MAR": "Wikidata's inception (789) is not the year any European rule COLDAT records ended",
+  "NAM": "Wikidata's inception (1990) is not the year any European rule COLDAT records ended",
+  "NGA": "Wikidata's inception (1963) is not the year any European rule COLDAT records ended",
+  "SLE": "Wikidata's inception (1971) is not the year any European rule COLDAT records ended",
+  "SSD": "COLDAT records no European rule",
+  "TZA": "Wikidata's inception (1964) is not the year any European rule COLDAT records ended",
+  "ZAF": "Wikidata's inception (1910) is not the year any European rule COLDAT records ended"
+ }
+}

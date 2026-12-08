@@ -20,6 +20,7 @@ docstring is not mistaken for an import.
 """
 
 import ast
+import os
 from pathlib import Path
 
 import pytest
@@ -122,6 +123,18 @@ def test_the_old_module_path_no_longer_resolves():
     assert _is_module("asi.results")
 
 
+SKIP = {"__pycache__", "node_modules", "dist", "build"}
+
+
+def _python_files(root: Path):
+    """Every .py file under `root`, never descending into folders that hold no project code: hidden ones (.git, any
+    virtual environment such as .venv or .venv-e2) and build output. Walking them was three quarters of the whole
+    suite's time (238 of 319 seconds, 2026-12-07)."""
+    for folder, dirs, files in os.walk(root):
+        dirs[:] = [d for d in dirs if d not in SKIP and not d.startswith(".")]
+        yield from (Path(folder) / f for f in files if f.endswith(".py"))
+
+
 def test_nothing_in_the_repository_still_imports_the_old_path():
     """
     Import statements only. The backlog and this module's own docstrings discuss
@@ -129,9 +142,7 @@ def test_nothing_in_the_repository_still_imports_the_old_path():
     a dependency.
     """
     stale = []
-    for path in sorted(PROJECT_ROOT.rglob("*.py")):
-        if ".venv" in path.parts or "__pycache__" in path.parts:
-            continue
+    for path in sorted(_python_files(PROJECT_ROOT)):
         try:
             imported = _asi_imports(path.read_text(encoding="utf-8", errors="replace"))
         except SyntaxError:

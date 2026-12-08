@@ -4,7 +4,7 @@ project: "African Stability Index"
 section: "08 Status and Roadmap"
 status: planned
 created: "2026-10-20"
-updated: "2026-10-20"
+updated: "2026-12-07"
 sources: ["the owner's ruling P102 (2026-10-20)", "athena-core projects/asi methodology/EDITION_2.md, step 10", "athena-core tag archive/narrative-2026-10"]
 ---
 
@@ -67,7 +67,12 @@ they were archived at P3 (Trim Ledger C2, P80).
 
 ## Where it stands
 
-Planned, for after Athena is built (P102).
+- **The checked facts are built** (the owner, 2026-12-07: "checked facts now, prose later"): each state's European
+  colonial rule, its independence where two sources agree, and the dated events Wikidata confirms among edition 1's
+  leads, at the foot of its country panel ([ASI History Section](<../ASI 06 Outputs and Site/ASI History Section.md>)).
+  The prose can cite them, and its colonial-legacy part starts from COLDAT's dates.
+- **The prose is planned,** for after Athena is built (P102), pilot first. Edition 1's leads that cite a Wikipedia
+  article are now in `registry/history.yaml` in this repository; the rest stay in the tag `edition-1`.
 
 ## Open questions
 

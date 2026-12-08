@@ -207,10 +207,6 @@ export default function MapView({ meta, stability, section, selected, showClasse
       if (!w || member) selectRef.current(member);
     });
 
-    loadOnce<PlacesGeo>("geo/places.json").then((g) => {
-      places.current = g.features.map((f) => ({ p: f.properties, at: f.geometry.coordinates }));
-      drawPlaces();
-    });
     // each state's name at Natural Earth's label point, always: drawn once, it moves with the map; the size follows
     // Natural Earth's label rank, and a small state's name is smaller, never hidden
     loadOnce<CountriesGeo>("geo/countries.json").then((g) => {
@@ -470,11 +466,15 @@ export default function MapView({ meta, stability, section, selected, showClasse
     if (m.isStyleLoaded()) apply(); else m.once("idle", apply);
   }, [section, infra, infraKey]);  // eslint-disable-line react-hooks/exhaustive-deps
 
-  // ── cities follow the section and their switch ────────────────────────────────────────────────────────────
+  // ── cities follow the section and their switch; their file is loaded the first time the switch is on ──────────
   useEffect(() => {
     sectionRef.current = section;
     citiesRef.current = cities;
     redraw.current();
+    if (cities && !places.current.length) loadOnce<PlacesGeo>("geo/places.json").then((g) => {
+      places.current = g.features.map((f) => ({ p: f.properties, at: f.geometry.coordinates }));
+      redraw.current();
+    }, () => {});
   }, [section, cities]);
 
   return (

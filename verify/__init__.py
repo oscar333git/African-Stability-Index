@@ -9,7 +9,7 @@ sklearn PCA, a merge_asof join instead of the pipeline's dictionary scan).
 import from `asi` except `asi.core.constants`, which holds declared thresholds
 rather than logic.
 
-Four layers, run together by `python -m verify.run`:
+Six layers, run together by `python -m verify.run`:
 
     rebuild     rerun the pipeline from data/inputs.csv in a scratch copy; every
                 committed output must come back byte for byte    (pass/fail)
@@ -18,6 +18,9 @@ Four layers, run together by `python -m verify.run`:
                 wrote                                             (pass/fail)
     contract    the backend/frontend object contract: every row and the
                 bundle carry their own identity                   (pass/fail)
+    narrative   every number in the data narratives is the panel's (pass/fail)
+    history     every History fact re-derived from the evidence bytes, each
+                held to sources.lock; no field no source gave     (pass/fail)
     advisory    design diagnostics — effective weights, source concentration,
                 within- and cross-pillar redundancy, reference-year data
                 quality, external plausibility                    (report only)
